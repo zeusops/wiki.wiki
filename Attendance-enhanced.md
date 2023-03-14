@@ -96,3 +96,10 @@ Combined with information of who the streamer was = where the player was/where t
 
 It needs emphasis: this kind of up-to-the-second jump between replays and livestreams has never been seen before, bringing a cool capability to the community, introducing a cool social aspect to mission review.
 It is hoped that this kind of tech would bring new users due to the technical leaps this provides, although all the components listed above are meant to be open-source, free for all to use.
+
+### Caveat: public data
+
+The only point of doubt, which requires some community discussion, is that for the value described above to be realized, we will want to publicize the data: have the attendance viewer publically available, with links to all our streams, attendance records, etc.
+
+This might be a big deal for some who don't want their nickname publicized, and associations to the community public.
+Minor privacy impact, I hope, compared to the possible benefits in community outreach (new people joining because they see our technical edge, maybe?)
