@@ -53,6 +53,46 @@ This database can easily be explored as website using [datasette](https://datase
 *Detailed view of a single user's info, linking to attendance*
 
 
-## TODO: Cool improvements
+## First Objective: replace the attendance sheet via a bot
 
-To be continued
+
+First, load all historical attendance from the Attendance sheet into database. See [zeusops-attendance-analysis scripts](https://github.com/OverkillGuy/zeusops-attendance-analysis), loading a CSV export of the sheet into database.
+
+Second, enable the attendance bot, which will listen for attendance lines, check them (yelling in DMs for users to correct the line if it can't read it), and feed the result to database.
+
+Just this, will enable us to avoid having to fill in the sheet.
+Though note of course that rank up and down will still need manually entered, as I understand it's done manually, with only "suggestion" by the existing spreadsheet calculations.
+
+
+## Second objective: Integrating AAR, briefing, streams for after-op banter
+
+If we actually capture mission information in database, we can start to cross-reference data about the missions themselves, and we have _a lot_ of data about the missions we can use:
+
+The After-Action Report("AAR", hosted at [aar.zeusops.com](https://aar.zeusops.com)), is more or less a recording of the operation, viewed from the top down.
+Imagine if every time a mission completes, and attendance is posted, we store the link to the AAR replay in the mission info. That's neat, but it will get cooler...
+
+The mission briefings are posted in `#event_briefings`, and could very well be "stapled" to the mission itself, alongside attendance. Screenshot of map or any item could of course be stored, to remind people what the mission was about.
+
+We also have a few livestreams from different members, usually posted in `#game-content` as part of after-action banter. Some people stream the entire op, some people post little snippets, usually funny moments.
+We could easily save those links by referencing them in database to the operation it came from. We could come back to a mission and list all available livestreams, picking one and reviewing the operation.
+
+
+So, overall, we should embrace the attendance data as an opportunity to track data about our missions, making it all more interactive, and making mission reviews more fun, a few months down the line.
+
+But it gets better...
+
+
+## Third objective: up-to-the-second breakdown of action (AAR) and streams
+
+Assuming we have both all the livestreams of an op, and the AAR recording, we can enable something that no one has ever seen before: jumping from mission review to individual streams.
+
+This relies on [existing experimental scripts to parse the AAR's file format into raw data (user positions, shots, map markers)](https://github.com/OverkillGuy/zeusops-attendance-bot/tree/mission_recorder/src/zeusops_attendance_bot/mission_recording), which we already managed to dump into database, giving precise information about all the players' positions over time, and enemies etc.
+
+So we could know up to the second, where people were, where they were looking.
+
+Combine that with a tiny amount of extra information from each livestreams: a kind of "clap", the in-stream timestamp of something that's visible on the AAR, say when the second brief was called, or equivalent. With just that timestamp, it becomes possible to find the moment in a livestream when an action happened in the AAR replay.
+
+Combined with information of who the streamer was = where the player was/where they were looking, it becomes possible to pause the AAR at a funny moment, and say "show me this moment from another angle", with the website returning the closest available streamer, along with a link to the precise timestamp in the stream when the action happened.
+
+It needs emphasis: this kind of up-to-the-second jump between replays and livestreams has never been seen before, bringing a cool capability to the community, introducing a cool social aspect to mission review.
+It is hoped that this kind of tech would bring new users due to the technical leaps this provides, although all the components listed above are meant to be open-source, free for all to use.
