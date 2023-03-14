@@ -24,27 +24,32 @@ We've also got code to [turn those objects into database entries](https://github
 
 This database can easily be explored as website using [datasette](https://datasette.io), see below for examples
 
-![Attendance details for a single op](pictures/attendance/
 
 ![Attendance details for a single op](pictures/attendance/attendance_detail.png)
+
 *Attendance details for a single op*
 
 
 ![Detailed view of a single op, links to attendance](pictures/attendance/operation_detail.png)
+
 *Detailed view of a single op, links to attendance*
 
 
 ![List of all operations we loaded](pictures/attendance/operation_lists.png)
+
 *List of all operations we loaded*
 
 
 ![Attendance details for a single user, over time](pictures/attendance/user_attendance_sql.png)
+
 *Attendance details for a single user, over time*
 
 ![Count of Zeusops members per country](pictures/attendance/user_countries.png)
+
 *Count of Zeusops members per country*
 
 ![Detailed view of a single user's info, linking to attendance](pictures/attendance/user_detail.png)
+
 *Detailed view of a single user's info, linking to attendance*
 
 
