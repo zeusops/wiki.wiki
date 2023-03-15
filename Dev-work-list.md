@@ -68,6 +68,12 @@ testing.
 
 TODO link that branch.
 
+### Automatically archiving events
+
+Events right now don't actually get archived until a human marks them as archived.
+
+Let's automate that, by having a timer (cronjob?) setting events in the past as archived.
+
 ## Documenting hestia, the ArmA server
 
 We should write down common runbooks around operating the ArmA server (named
